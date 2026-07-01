@@ -1,0 +1,32 @@
+# Configuration du projet de segmentation de parcelles agricoles
+
+data:
+  raw_dir: "data/raw"
+  processed_dir: "data/processed"
+  country: "FR"          # Pays du dataset AI4Boundaries (FR, AT, NL, SI, LU, ...)
+  image_size: 256
+  train_split: 0.7
+  val_split: 0.15
+  test_split: 0.15
+
+model:
+  architecture: "unet"    # "unet" (from scratch) ou "unet_resnet34" (pré-entraîné)
+  in_channels: 4           # R, G, B, NIR
+  num_classes: 1            # segmentation binaire (parcelle vs fond)
+
+training:
+  batch_size: 16
+  num_epochs: 50
+  learning_rate: 0.0001
+  optimizer: "adam"
+  loss: "dice_bce"          # combinaison Dice + BCE, efficace pour la segmentation
+  device: "cuda"             # "cuda" sur Colab, "cpu" en local si pas de GPU
+  seed: 42
+  checkpoint_dir: "models"
+  early_stopping_patience: 10
+
+augmentation:
+  horizontal_flip: true
+  vertical_flip: true
+  rotation: true
+  brightness_contrast: true
